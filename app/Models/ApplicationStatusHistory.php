@@ -4,29 +4,24 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Application extends Model
+class ApplicationStatusHistory extends Model
 {
     protected $fillable = [
-        'opportunity_id',
-        'candidate_id',
-        'cover_letter',
-        'status',
+        'application_id',
+        'changed_by',
+        'from_status',
+        'to_status',
+        'note',
     ];
 
-    public function opportunity(): BelongsTo
+    public function application(): BelongsTo
     {
-        return $this->belongsTo(Opportunity::class);
+        return $this->belongsTo(Application::class);
     }
 
-    public function candidate(): BelongsTo
+    public function changedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'candidate_id');
-    }
-
-    public function statusHistories(): HasMany
-    {
-        return $this->hasMany(ApplicationStatusHistory::class);
+        return $this->belongsTo(User::class, 'changed_by');
     }
 }
