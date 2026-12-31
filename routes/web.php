@@ -4,6 +4,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+Route::get('/', function () {
+    return Inertia::render('Welcome');
+});
+
 Route::get('/dashboard', function (Request $request) {
     $user = $request->user();
 
@@ -33,3 +37,5 @@ Route::get('/dashboard', function (Request $request) {
         'recentApplications' => [],
     ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+require __DIR__.'/auth.php';
