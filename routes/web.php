@@ -1,27 +1,29 @@
-<?php
+Route::get('/dashboard', function (Illuminate\Http\Request $request) {
+    $user = $request->user();
 
-use App\Http\Controllers\ProfileController;
-use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
+    if ($user->role === 'employer') {
+        return Inertia\Inertia::render('Employer/Dashboard', [
+            'stats' => [
+                'published_jobs' => 0,
+                'pending_jobs' => 0,
+                'total_applicants' => 0,
+                'shortlisted_count' => 0,
+                'interview_count' => 0,
+                'hired_count' => 0,
+            ],
+            'recentOpportunities' => [],
+        ]);
+    }
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
+    return Inertia\Inertia::render('Candidate/Dashboard', [
+        'profile' => [],
+        'statusCounts' => [
+            'submitted' => 0,
+            'shortlisted' => 0,
+            'interview' => 0,
+            'rejected' => 0,
+            'hired' => 0,
+        ],
+        'recentApplications' => [],
     ]);
-});
-
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
-require __DIR__.'/auth.php';
