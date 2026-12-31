@@ -1,8 +1,14 @@
-Route::get('/dashboard', function (Illuminate\Http\Request $request) {
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+
+Route::get('/dashboard', function (Request $request) {
     $user = $request->user();
 
     if ($user->role === 'employer') {
-        return Inertia\Inertia::render('Employer/Dashboard', [
+        return Inertia::render('Employer/Dashboard', [
             'stats' => [
                 'published_jobs' => 0,
                 'pending_jobs' => 0,
@@ -15,7 +21,7 @@ Route::get('/dashboard', function (Illuminate\Http\Request $request) {
         ]);
     }
 
-    return Inertia\Inertia::render('Candidate/Dashboard', [
+    return Inertia::render('Candidate/Dashboard', [
         'profile' => [],
         'statusCounts' => [
             'submitted' => 0,
