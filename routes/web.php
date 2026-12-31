@@ -1,41 +1,29 @@
-<?php
-
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-
-Route::get('/', function () {
-    return Inertia::render('Welcome');
-});
-
-Route::get('/dashboard', function (Request $request) {
-    $user = $request->user();
-
-    if ($user->role === 'employer') {
-        return Inertia::render('Employer/Dashboard', [
-            'stats' => [
-                'published_jobs' => 0,
-                'pending_jobs' => 0,
-                'total_applicants' => 0,
-                'shortlisted_count' => 0,
-                'interview_count' => 0,
-                'hired_count' => 0,
-            ],
-            'recentOpportunities' => [],
-        ]);
-    }
-
-    return Inertia::render('Candidate/Dashboard', [
-        'profile' => [],
-        'statusCounts' => [
-            'submitted' => 0,
-            'shortlisted' => 0,
-            'interview' => 0,
-            'rejected' => 0,
-            'hired' => 0,
-        ],
-        'recentApplications' => [],
-    ]);
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-require __DIR__.'/auth.php';
+cd C:\Users\CZ\placement-job-portal
+(
+  echo ^<?php
+  echo.
+  echo use Illuminate\Http\Request;
+  echo use Illuminate\Support\Facades\Route;
+  echo use Inertia\Inertia;
+  echo.
+  echo Route::get('/', function ^(^) {
+  echo     return Inertia::render('Welcome'^);
+  echo }^);
+  echo.
+  echo Route::get('/dashboard', function ^(Request $request^) {
+  echo     $user = $request-^>user(^);
+  echo     if ^($user-^>role === 'employer'^) {
+  echo         return Inertia::render('Employer/Dashboard', [
+  echo             'stats' =^> ['published_jobs' =^> 0, 'pending_jobs' =^> 0, 'total_applicants' =^> 0, 'shortlisted_count' =^> 0, 'interview_count' =^> 0, 'hired_count' =^> 0],
+  echo             'recentOpportunities' =^> [],
+  echo         ]^);
+  echo     }
+  echo     return Inertia::render('Candidate/Dashboard', [
+  echo         'profile' =^> [],
+  echo         'statusCounts' =^> ['submitted' =^> 0, 'shortlisted' =^> 0, 'interview' =^> 0, 'rejected' =^> 0, 'hired' =^> 0],
+  echo         'recentApplications' =^> [],
+  echo     ]^);
+  echo }^)-^>middleware^(['auth', 'verified']^)-^>name^('dashboard'^);
+  echo.
+  echo require __DIR__.'/auth.php';
+) > routes\web.php
