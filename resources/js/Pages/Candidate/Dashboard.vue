@@ -137,7 +137,7 @@ const activeCount = computed(() => {
                     <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <p class="text-sm font-semibold text-gray-900">{{ app.opportunity_title }}</p>
-                            <p class="text-xs text-gray-500">{{ app.company_name }}</p>
+                            <p class="text-xs text-gray-500">{{ app?.company_name ?? 'Company' }}</p>
                         </div>
                         <span class="w-fit rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium capitalize text-slate-700">
                             {{ app.status }}
