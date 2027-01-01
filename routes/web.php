@@ -1,6 +1,4 @@
-cd C:\Users\CZ\placement-job-portal
-(
-  echo ^<?php
+<?php
   echo.
   echo use Illuminate\Http\Request;
   echo use Illuminate\Support\Facades\Route;
